@@ -3,7 +3,6 @@ https://github.com/frobino/bare_metal_projects/tree/master/sam4s
 http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-cpt1/
 
 Flash sam4s
-
 https://github.com/ataradov/edbg
 
 Interesnate. Avarice sobre edbg??
