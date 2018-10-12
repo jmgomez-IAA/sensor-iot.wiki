@@ -4,6 +4,7 @@ On the first terminal we open JLinkExe:
 
 `
 ~]$sudo /opt/JLink_Linux_V632g_x86_64/JLinkExe -device atsam4s16c -if JTAG -speed 4000 -jtagconf -1,-1 -autoconnect 1
+
 J-Link>loadbin base_asm_example.bin, 0x400000
 `
 
@@ -16,18 +17,29 @@ On the second terminal we the GDB server JLinkGDBServer, which gdb will use as r
 Finally,we open gdb to debug.
 `
 ~]$/opt/gcc-arm-none-eabi-7-2018-q2-update/bin/arm-none-eabigdb
+
  (gdb) target remote localhost:2331
+
  (gdb) file base_asm_example.elf
+
  (gdb) break stop
+
  (gdb) monitor reset
+
  (gdb) monitor halt
+
  (gdb) continue
+
  (gdb) continue
+
    Continuing.
 
    Breakpoint 1, stop () at base_asm_example.s:20
+
    20		b stop
+
  (gdb) monitor reg R4
+
    Reading register (R4 = 0x00000007)
 
 
