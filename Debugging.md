@@ -1,21 +1,24 @@
 Debugging ARM Cortex-M4 with Segger J-Link
 ==
+There is a list of supported CPUs and devices, on the [Segger.com](https://www.segger.com/products/debug-probes/j-link/technology/cpus-and-devices/overview-of-supported-cpus-and-devices)
+
 On the first terminal we open JLinkExe:
 
-`
+```BASH
 ~]$sudo /opt/JLink_Linux_V632g_x86_64/JLinkExe -device atsam4s16c -if JTAG -speed 4000 -jtagconf -1,-1 -autoconnect 1
 
 J-Link>loadbin base_asm_example.bin, 0x400000
-`
+```
 
 On the second terminal we the GDB server JLinkGDBServer, which gdb will use as remote target.
 
-`
+```BASH
 ~]$sudo /opt/JLink_Linux_V632g_x86_64/JLinkGDBServer -device atsam4s16c -if JTAG -speed 4000 -jtagconf -1,-1 -autoconnect 1
-`
+```
 
-Finally,we open gdb to debug.
-`
+Finally,we open gdb to debug:
+
+```BASH
 ~]$/opt/gcc-arm-none-eabi-7-2018-q2-update/bin/arm-none-eabigdb
 
  (gdb) target remote localhost:2331
@@ -44,7 +47,7 @@ Finally,we open gdb to debug.
 
 
  (gdb) monitor reg R4
-`
+```
 
 
 
