@@ -1,11 +1,20 @@
-
-Launch JLINK
+Debugging ARM Cortex-M4 with Segger J-Link
 ==
+On the first terminal we open JLinkExe:
 
+`
 ~]$sudo /opt/JLink_Linux_V632g_x86_64/JLinkExe -device atsam4s16c -if JTAG -speed 4000 -jtagconf -1,-1 -autoconnect 1
+J-Link>loadbin base_asm_example.bin, 0x400000
+`
 
+On the second terminal we the GDB server JLinkGDBServer, which gdb will use as remote target.
+
+`
 ~]$sudo /opt/JLink_Linux_V632g_x86_64/JLinkGDBServer -device atsam4s16c -if JTAG -speed 4000 -jtagconf -1,-1 -autoconnect 1
+`
 
+Finally,we open gdb to debug.
+`
 ~]$/opt/gcc-arm-none-eabi-7-2018-q2-update/bin/arm-none-eabigdb
  (gdb) target remote localhost:2331
  (gdb) file base_asm_example.elf
@@ -23,8 +32,17 @@ Launch JLINK
 
 
  (gdb) monitor reg R4
+`
 
 
+
+
+
+
+
+
+Otra Cosa
+==
 El procedimiento de puesta en marcha es:
 https://github.com/frobino/bare_metal_projects/tree/master/sam4s
 http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-cpt1/
