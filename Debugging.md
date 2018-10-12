@@ -2,6 +2,7 @@ Debugging ARM Cortex-M4 with Segger J-Link and GDB
 ==
 There is a list of supported CPUs and devices, on the [Segger.com](https://www.segger.com/products/debug-probes/j-link/technology/cpus-and-devices/overview-of-supported-cpus-and-devices)
 
+[The GDB manual](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html#Top)
 On the first terminal we open JLinkExe:
 
 ```BASH
