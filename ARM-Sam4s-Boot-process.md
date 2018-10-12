@@ -1,5 +1,9 @@
-ARM SAM4S Boot Procedure
+Minimalistic Software on ARM Sam4S
 ==
+[Asi deberia escribirlo](https://jacobmossberg.se/posts/2017/01/10/minimalistic-assembler-program-on-stm32-h103.html)
+
+Memory Map
+--
 The Address of the ROM (Flash) start at address 0x0040_0000.  refer to Figure 8.2 The Code of the program is located in these addess.
 The SRAM start at address 0x20000000.
 
