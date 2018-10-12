@@ -1,6 +1,6 @@
 ARM SAM4S Boot Procedure
 ==
-The Address of the RAM (Flash) start at address 0x00000000. The Code of the program is located in these addess.
+The Address of the ROM (Flash) start at address 0x0040_0000.  refer to Figure 8.2 The Code of the program is located in these addess.
 The SRAM start at address 0x20000000.
 
 On Reset
@@ -10,7 +10,8 @@ On Reset
 2.- The Program Counter Register (R15) is loaded with value 0x00000004, which is the address of the Reset Vector.
 
 
-Q&A: Why PC is not 0x00000000?
+Q: Why PC is not 0x00000000? 
+A: There is no code to boot on RO, boot fails and move to next booting device Flash. 
 
 
 Extralinks
